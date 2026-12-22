@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/*
+ * Couleurs de l'équipe (maquettes v2).
+ * Chaque variable --color-xxx crée les classes bg-xxx, text-xxx, border-xxx.
+ */
+@theme {
+  --color-marine: #14213d;
+  --color-marine-clair: #c9d3e6;
+  --color-bleu: #2a5caa;
+  --color-bleu-pale: #eaf1fb;
+  --color-papier: #f1f6fd;
+  --color-fond: #f5f7fa;
+  --color-texte: #14213d;
+  --color-discret: #4d576d;
+  --color-ligne: #dde1e8;
+  --color-abonne: #f59e0b;
+  --color-succes: #15803d;
+
+  /*
+   * Couleurs des matières : une vive pour la pastille, une claire pour le fond du dessin.
+   * (Les dessins de public/figures ont leurs propres couleurs.)
+   */
+  --color-maths: #609bff;
+  --color-maths-pale: #d9e7ff;
+  --color-francais: #ff8272;
+  --color-francais-pale: #ffe1dd;
+  --color-physique: #ab91f5;
+  --color-physique-pale: #ebe5fd;
+  --color-svt: #38c799;
+  --color-svt-pale: #cff2e7;
+
+  --font-sans: "Inter Variable", "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: var(--color-fond);
+  color: var(--color-texte);
+}
+
+/* Contour visible quand on navigue au clavier : bleu sur clair, orange sur marine. */
+:focus-visible {
+  outline: 3px solid var(--color-bleu);
+  outline-offset: 2px;
+}
+.bg-marine :focus-visible {
+  outline-color: var(--color-abonne);
+}
+
+/* Cartes blanches utilisées partout. */
+@layer components {
+  .carte {
+    overflow: hidden;
+    border: 1px solid var(--color-ligne);
+    border-radius: 1rem;
+    background: white;
+  }
+  .carte-cliquable {
+    transition: border-color 150ms ease-out;
+  }
+  .carte-cliquable:active {
+    border-color: var(--color-bleu);
+  }
+  @media (hover: hover) {
+    .carte-cliquable:hover {
+      border-color: var(--color-bleu);
+    }
+  }
+}
