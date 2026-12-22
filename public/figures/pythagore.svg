@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 304" font-family="Inter,Roboto,Arial,sans-serif"><style>.diagram{font-family:Georgia,"Times New Roman",serif;fill:#14213d;font-style:italic}.line{fill:none;stroke:#14213d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.formula{fill:#14213d;font-weight:700;letter-spacing:-.04em}</style><defs><pattern id="squares" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M0 24V0H24" stroke="#2a5caa" stroke-opacity=".21" fill="none" stroke-width="1.300"/></pattern></defs>
+<rect width="560" height="304" fill="url(#squares)"/>
+<g transform="translate(100 155)" class="line" stroke-width="2.5">
+<g transform="matrix(.6 -.8 .8 .6 0 0)">
+<rect y="-72" width="72" height="72" fill="#ff8272"/>
+<path stroke-width="1" stroke-opacity=".4" d="M24 0v-72M48 0v-72M0-24h72M0-48h72"/>
+</g>
+<g transform="matrix(.8 .6 -.6 .8 43.2 -57.6)">
+<rect y="-96" width="96" height="96" fill="#38c799"/>
+<path stroke-width="1" stroke-opacity=".4" d="M24 0v-96M48 0v-96M72 0v-96M0-24h96M0-48h96M0-72h96"/>
+</g>
+<rect width="120" height="120" fill="#609bff"/>
+<path stroke-width="1" stroke-opacity=".4" d="M24 0v120M48 0v120M72 0v120M96 0v120M0 24h120M0 48h120M0 72h120M0 96h120"/>
+<path d="M0 0l43.2-57.6L120 0Z" style="fill:white"/>
+<path d="M34.8-46.4l11.2 8.4 8.4-11.2"/>
+</g>
+<g text-anchor="middle" class="diagram" font-size="30" font-weight="bold">
+<text x="93" y="114">a²</text><text x="210" y="99">b²</text><text x="160" y="226" font-size="38">c²</text>
+<g font-size="20"><text x="130" y="140">a</text><text x="174" y="141">b</text><text x="152" y="152">c</text></g>
+<text x="412" y="167" font-size="50">a² + b² = c²</text>
+</g>
+<path d="M307 186Q396 176 513 184Q405 182 310 192Z" fill="#f59e0b"/>
+<path d="M365 223Q262 270 250 173l-8 20m8-20 14 15" class="line" style="stroke:#2a5caa;stroke-width:3"/>
+<text x="409" y="101" text-anchor="middle" class="formula" font-size="28">Pythagore</text>
+</svg>

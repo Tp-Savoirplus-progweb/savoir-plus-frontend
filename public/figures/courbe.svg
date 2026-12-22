@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140" font-family="Inter,Roboto,Arial,sans-serif"><style>.diagram{font-family:Georgia,"Times New Roman",serif;fill:#14213d;font-style:italic}.line{fill:none;stroke:#14213d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
+<g transform="translate(126 113)" class="line">
+<path stroke-opacity=".12" stroke-width="1" d="M-88 0V-110M-66 0V-110M-44 0V-110M-22 0V-110M22 0V-110M44 0V-110M66 0V-110M88 0V-110M-110-22H110M-110-44H110M-110-66H110M-110-88H110"/>
+<path d="M-100 0H120l-6-4m6 4-6 4M0 17V-102l-4 6m4-6 4 6"/>
+<path d="M-44-3v6M-22-3v6M22-3v6M44-3v6M-3-22h6M-3-44h6M-3-66h6M-3-88h6"/>
+<path stroke="#2a5caa" stroke-dasharray="4 4" stroke-width="1.5" d="M0-88h44V0"/>
+<path stroke="#2a5caa" stroke-width="4" d="M-46.2-97.02Q0 97.02 46.2-97.02"/>
+<circle cx="44" cy="-88" r="5" fill="#609bff"/>
+<circle cx="-22" cy="-22" r="5" fill="white"/>
+</g>
+<g class="diagram" font-size="23" font-weight="bold"><text x="135" y="21">y</text><text x="250" y="120">x</text><text x="187" y="64" font-size="26">y = x²</text></g>
+</svg>

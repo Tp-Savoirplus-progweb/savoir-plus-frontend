@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 66" font-family="Inter,Roboto,Arial,sans-serif"><style>.line{fill:none;stroke:#14213d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
+<path class="line" d="M8 54h84l-6-4m6 4-6 4M48 62V5l-4 6m4-6 4 6"/>
+<path d="M17 9Q48 99 79 9" fill="none" stroke="#2a5caa" stroke-width="4" stroke-linecap="round"/>
+<circle cx="63.5" cy="42.75" r="4" fill="white" stroke="#14213d" stroke-width="2"/>
+</svg>

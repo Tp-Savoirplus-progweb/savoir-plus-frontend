@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 90" font-family="Inter,Roboto,Arial,sans-serif"><style>.diagram{font-family:Georgia,"Times New Roman",serif;fill:#14213d;font-style:italic}.line{fill:none;stroke:#14213d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
+<circle cx="47" cy="45" r="34" fill="#609bff" stroke="#14213d" stroke-width="2"/>
+<path class="line" d="M47 11A34 34 0 0 1 81 45H47Z" style="fill:white"/>
+<path class="line" d="M13 45H47V79M96 45h28"/>
+<g class="diagram" font-size="28" font-weight="bold"><text x="102" y="37">3</text><text x="102" y="71">4</text></g>
+</svg>
