@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80" font-family="Inter,Roboto,Arial,sans-serif"><style>.line{fill:none;stroke:#14213d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
+<path class="line" d="M10 10v60h80Z" style="fill:#609bff;stroke-width:3"/>
+<path class="line" d="M10 58h12v12H10Z" style="fill:white"/>
+</svg>

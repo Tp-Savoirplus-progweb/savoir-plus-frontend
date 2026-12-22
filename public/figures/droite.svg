@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140" font-family="Inter,Roboto,Arial,sans-serif"><style>.diagram{font-family:Georgia,"Times New Roman",serif;fill:#14213d;font-style:italic}.line{fill:none;stroke:#14213d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
+<g transform="translate(78 114)" class="line">
+<path stroke-opacity=".12" stroke-width="1" d="M22 0V-92M44 0V-92M66 0V-92M88 0V-92M110 0V-92M0-22H122M0-44H122M0-66H122M0-88H122"/>
+<path d="M-8 0H132l-6-4m6 4-6 4M0 8V-102l-4 6m4-6 4 6"/>
+<path d="M0 0L118-78.700" style="stroke:#ab91f5;stroke-width:5"/>
+<path d="M33-22v0M66-44v0M99-66v0" style="stroke-width:11"/>
+</g>
+<g class="diagram" font-size="24" font-weight="bold"><text x="50" y="26">U</text><text x="216" y="121">I</text></g></svg>

@@ -1,0 +1,31 @@
+/** Formes des données échangées avec l'API. À accorder avec le back-end. */
+
+export type CodeMatiere = "maths" | "francais" | "physique" | "svt";
+
+export type Lecon = {
+  id: number;
+  titre: string;
+  matiere: CodeMatiere;
+  /** Durée en secondes. */
+  duree: number;
+  /** Vrai si la leçon est réservée aux abonnés. */
+  abonnes: boolean;
+  /** Nom du dessin, dans public/figures. */
+  figure: string;
+};
+
+export type Chapitre = {
+  id: number;
+  numero: number;
+  titre: string;
+  matiere: CodeMatiere;
+  lecons: Lecon[];
+};
+
+export type CleCycle = "premier" | "second";
+
+export type Pays = {
+  /** Code du pays : CM pour le Cameroun. */
+  pays: string;
+  systemes: { nom: string; cycles: { cle: CleCycle; classes: string[] }[] }[];
+};

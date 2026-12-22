@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140" font-family="Inter,Roboto,Arial,sans-serif"><style>.diagram{font-family:Georgia,"Times New Roman",serif;fill:#14213d;font-style:italic}.line{fill:none;stroke:#14213d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.formula{fill:#14213d;font-weight:700;letter-spacing:-.04em}</style>
+<g class="line" style="stroke-width:2.5">
+<path d="M31 68V35h140v75H31V78M16 68h30M23 78h16"/>
+<path d="M58 30l8 5-8 5" fill="#14213d"/>
+<rect x="88" y="24" width="48" height="22" fill="#ab91f5"/>
+<path d="M75 35v42h74V35"/>
+<circle cx="112" cy="77" r="15" fill="white"/>
+<circle cx="75" cy="35" r="3" fill="#14213d"/><circle cx="149" cy="35" r="3" fill="#14213d"/>
+<path stroke-width="1.8" d="M13 54h10m-5-5v10M13 90h10"/>
+</g>
+<text class="formula" x="105" y="84" font-size="21">V</text>
+<g class="diagram" font-size="21" font-weight="bold">
+<text x="104" y="20">R</text><text x="54" y="25">I</text>
+<text x="184" y="80" font-size="26">U = RI</text>
+</g>
+</svg>

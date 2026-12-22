@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 4 280 150" font-family="Inter,Roboto,Arial,sans-serif"><style>.diagram{font-family:Georgia,"Times New Roman",serif;fill:#14213d;font-style:italic}.line{fill:none;stroke:#14213d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
+<g class="line">
+<path d="M83 22v96h128Z" fill="#609bff" fill-opacity=".65" style="stroke-width:3"/>
+<path d="M83 102h16v16H83Z" fill="white"/>
+</g>
+<g class="diagram" font-weight="bold" font-size="29">
+<text x="56" y="79">3</text><text x="140" y="146">4</text><text x="151" y="60">5</text>
+</g>
+</svg>
