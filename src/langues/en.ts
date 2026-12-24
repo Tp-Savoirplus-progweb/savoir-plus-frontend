@@ -160,4 +160,21 @@ export const en: Textes = {
     terminee: "Completed",
     enCours: (temps) => `In progress · resume at ${temps}`,
   },
+
+  recherche: {
+    sousTitre: "Type a keyword and filter by subject or chapter to find a lesson.",
+    placeholder: "e.g. Pythagoras, fractions, voltage, grammar…",
+    labelChamp: "Search for a lesson",
+    effacer: "Clear search",
+    matiere: "Subject",
+    toutesMatieres: "All subjects",
+    chapitre: "Chapter",
+    tousChapitres: "All chapters",
+    reinitialiser: "Reset filters",
+    resultats: (n) => `${n} result${n === 1 ? "" : "s"}`,
+    chargement: "Searching…",
+    aucunResultat: "No lesson matches your search.",
+    aucunConseil: "Try another keyword or clear a filter.",
+    modeDemo: "API offline — showing results from demo data.",
+  },
 };

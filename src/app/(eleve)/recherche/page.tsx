@@ -1,8 +1,8 @@
-import { PageEnCours } from "@/components/ui/PageEnCours";
 import { titreDePage } from "@/langues/serveur";
+import { RechercheLecons } from "./RechercheLecons";
 
 export const generateMetadata = titreDePage("recherche");
 
 export default function Page() {
-  return <PageEnCours page="recherche" />;
+  return <RechercheLecons />;
 }

@@ -167,6 +167,23 @@ export const fr = {
     terminee: "Terminée",
     enCours: (temps: string) => `En cours · reprendre à ${temps}`,
   },
+
+  recherche: {
+    sousTitre: "Tape un mot-clé, filtre par matière ou par chapitre pour retrouver une leçon.",
+    placeholder: "Ex. Pythagore, fraction, tension, participe passé…",
+    labelChamp: "Rechercher une leçon",
+    effacer: "Effacer la recherche",
+    matiere: "Matière",
+    toutesMatieres: "Toutes les matières",
+    chapitre: "Chapitre",
+    tousChapitres: "Tous les chapitres",
+    reinitialiser: "Réinitialiser les filtres",
+    resultats: (n: number) => `${n} résultat${n > 1 ? "s" : ""}`,
+    chargement: "Recherche en cours…",
+    aucunResultat: "Aucune leçon ne correspond à ta recherche.",
+    aucunConseil: "Essaie un autre mot-clé ou retire un filtre.",
+    modeDemo: "API hors ligne — résultats affichés depuis les données de démonstration.",
+  },
 };
 
 /** Forme que doit respecter chaque langue. */
