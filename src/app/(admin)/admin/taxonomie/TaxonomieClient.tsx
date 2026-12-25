@@ -85,56 +85,69 @@ export function TaxonomieClient() {
   }, []);
 
   useEffect(() => {
-    chargerTout();
-  }, [chargerTout]);
+    let actif = true;
+    (async () => {
+      try {
+        const [p, s, cy, cl, m, ch] = await Promise.all([
+          catalogueApi.listerPays(),
+          catalogueApi.listerSystemes(),
+          catalogueApi.listerCycles(),
+          catalogueApi.listerClasses(),
+          catalogueApi.listerMatieres(),
+          catalogueApi.listerChapitres(),
+        ]);
+        if (!actif) return;
+        setPays(p);
+        setSystemes(s);
+        setCycles(cy);
+        setClasses(cl);
+        setMatieres(m);
+        setChapitres(ch);
+        setPaysId((prev) => (prev === "" && p[0] ? p[0].id : prev));
+        setMatiereId((prev) => (prev === "" && m[0] ? m[0].id : prev));
+      } catch (e) {
+        if (actif) setErreur(e instanceof ErreurApi ? e.message : "Erreur de chargement");
+      } finally {
+        if (actif) setChargement(false);
+      }
+    })();
+    return () => {
+      actif = false;
+    };
+  }, []);
 
-  // Sélection en cascade automatique
+  // Sélection en cascade dérivée (sans effets synchrones)
   const systemesFiltres = useMemo(
     () => (paysId ? systemes.filter((s) => s.countryId === paysId) : systemes),
     [systemes, paysId],
   );
-
-  useEffect(() => {
-    if (systemesFiltres.length === 0) {
-      setSystemeId("");
-    } else if (!systemesFiltres.some((s) => s.id === systemeId)) {
-      setSystemeId(systemesFiltres[0].id);
-    }
-  }, [systemesFiltres, systemeId]);
+  const systemeActifId = systemesFiltres.some((s) => s.id === systemeId)
+    ? systemeId
+    : (systemesFiltres[0]?.id ?? "");
 
   const cyclesFiltres = useMemo(
-    () => (systemeId ? cycles.filter((c) => c.educationalSystemId === systemeId) : cycles),
-    [cycles, systemeId],
+    () => (systemeActifId ? cycles.filter((c) => c.educationalSystemId === systemeActifId) : cycles),
+    [cycles, systemeActifId],
   );
-
-  useEffect(() => {
-    if (cyclesFiltres.length === 0) {
-      setCycleId("");
-    } else if (!cyclesFiltres.some((c) => c.id === cycleId)) {
-      setCycleId(cyclesFiltres[0].id);
-    }
-  }, [cyclesFiltres, cycleId]);
+  const cycleActifId = cyclesFiltres.some((c) => c.id === cycleId)
+    ? cycleId
+    : (cyclesFiltres[0]?.id ?? "");
 
   const classesFiltrees = useMemo(
-    () => (cycleId ? classes.filter((c) => c.cycleId === cycleId) : classes),
-    [classes, cycleId],
+    () => (cycleActifId ? classes.filter((c) => c.cycleId === cycleActifId) : classes),
+    [classes, cycleActifId],
   );
-
-  useEffect(() => {
-    if (classesFiltrees.length === 0) {
-      setClasseId("");
-    } else if (!classesFiltrees.some((c) => c.id === classeId)) {
-      setClasseId(classesFiltrees[0].id);
-    }
-  }, [classesFiltrees, classeId]);
+  const classeActiveId = classesFiltrees.some((c) => c.id === classeId)
+    ? classeId
+    : (classesFiltrees[0]?.id ?? "");
 
   const chapitresFiltres = useMemo(() => {
     return chapitres.filter((ch) => {
-      if (classeId && ch.classId !== classeId) return false;
+      if (classeActiveId && ch.classId !== classeActiveId) return false;
       if (matiereId && ch.subjectId !== matiereId) return false;
       return true;
     });
-  }, [chapitres, classeId, matiereId]);
+  }, [chapitres, classeActiveId, matiereId]);
 
   const ouvrirAjout = () => {
     setEditionId(null);
@@ -182,13 +195,13 @@ export function TaxonomieClient() {
         if (editionId) await catalogueApi.modifierSysteme(editionId, body);
         else await catalogueApi.creerSysteme(body);
       } else if (onglet === "cycles") {
-        if (!systemeId) throw new Error("Sélectionnez un système.");
-        const body = { educationalSystemId: Number(systemeId), name: formNom.trim(), nameEn: formNomEn.trim() || null, position: pos };
+        if (!systemeActifId) throw new Error("Sélectionnez un système.");
+        const body = { educationalSystemId: Number(systemeActifId), name: formNom.trim(), nameEn: formNomEn.trim() || null, position: pos };
         if (editionId) await catalogueApi.modifierCycle(editionId, body);
         else await catalogueApi.creerCycle(body);
       } else if (onglet === "classes") {
-        if (!cycleId) throw new Error("Sélectionnez un cycle.");
-        const body = { cycleId: Number(cycleId), name: formNom.trim(), nameEn: formNomEn.trim() || null, position: pos };
+        if (!cycleActifId) throw new Error("Sélectionnez un cycle.");
+        const body = { cycleId: Number(cycleActifId), name: formNom.trim(), nameEn: formNomEn.trim() || null, position: pos };
         if (editionId) await catalogueApi.modifierClasse(editionId, body);
         else await catalogueApi.creerClasse(body);
       } else if (onglet === "matieres") {
@@ -196,8 +209,8 @@ export function TaxonomieClient() {
         if (editionId) await catalogueApi.modifierMatiere(editionId, body);
         else await catalogueApi.creerMatiere(body);
       } else if (onglet === "chapitres") {
-        if (!classeId || !matiereId) throw new Error("Sélectionnez une classe et une matière.");
-        const body = { classId: Number(classeId), subjectId: Number(matiereId), title: formNom.trim(), position: pos };
+        if (!classeActiveId || !matiereId) throw new Error("Sélectionnez une classe et une matière.");
+        const body = { classId: Number(classeActiveId), subjectId: Number(matiereId), title: formNom.trim(), position: pos };
         if (editionId) await catalogueApi.modifierChapitre(editionId, body);
         else await catalogueApi.creerChapitre(body);
       }
@@ -234,9 +247,9 @@ export function TaxonomieClient() {
   const onglets: OngletTaxonomie[] = ["pays", "systemes", "cycles", "classes", "matieres", "chapitres"];
 
   const nomPaysActif = pays.find((p) => p.id === paysId)?.name;
-  const nomSystemeActif = systemes.find((s) => s.id === systemeId)?.name;
-  const nomCycleActif = cycles.find((c) => c.id === cycleId)?.name;
-  const nomClasseActif = classes.find((c) => c.id === classeId)?.name;
+  const nomSystemeActif = systemes.find((s) => s.id === systemeActifId)?.name;
+  const nomCycleActif = cycles.find((c) => c.id === cycleActifId)?.name;
+  const nomClasseActif = classes.find((c) => c.id === classeActiveId)?.name;
   const nomMatiereActif = matieres.find((m) => m.id === matiereId)?.name;
 
   return (
@@ -288,7 +301,7 @@ export function TaxonomieClient() {
         {["cycles", "classes", "chapitres"].includes(onglet) && (
           <select
             aria-label={t.admin.taxonomie.champs.systeme}
-            value={systemeId}
+            value={systemeActifId}
             onChange={(e) => setSystemeId(e.target.value ? Number(e.target.value) : "")}
             className="h-10 rounded-lg border border-ligne bg-white px-3 text-sm text-texte"
           >
@@ -303,7 +316,7 @@ export function TaxonomieClient() {
         {["classes", "chapitres"].includes(onglet) && (
           <select
             aria-label={t.admin.taxonomie.champs.cycle}
-            value={cycleId}
+            value={cycleActifId}
             onChange={(e) => setCycleId(e.target.value ? Number(e.target.value) : "")}
             className="h-10 rounded-lg border border-ligne bg-white px-3 text-sm text-texte"
           >
@@ -319,7 +332,7 @@ export function TaxonomieClient() {
           <>
             <select
               aria-label={t.admin.taxonomie.champs.classe}
-              value={classeId}
+              value={classeActiveId}
               onChange={(e) => setClasseId(e.target.value ? Number(e.target.value) : "")}
               className="h-10 rounded-lg border border-ligne bg-white px-3 text-sm text-texte"
             >
