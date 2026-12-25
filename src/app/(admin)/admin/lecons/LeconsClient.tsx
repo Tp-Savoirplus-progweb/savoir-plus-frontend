@@ -52,8 +52,28 @@ export function LeconsClient() {
   }, []);
 
   useEffect(() => {
-    charger();
-  }, [charger]);
+    let actif = true;
+    (async () => {
+      try {
+        const [liste, cls, mats] = await Promise.all([
+          catalogueApi.listerLeconsAdmin(),
+          catalogueApi.listerClasses(),
+          catalogueApi.listerMatieres(),
+        ]);
+        if (!actif) return;
+        setLecons(liste);
+        setClasses(cls);
+        setMatieres(mats);
+      } catch (e) {
+        if (actif) setErreur(e instanceof ErreurApi ? e.message : "Erreur de chargement");
+      } finally {
+        if (actif) setChargement(false);
+      }
+    })();
+    return () => {
+      actif = false;
+    };
+  }, []);
 
   const nbPubliees = useMemo(() => lecons.filter((l) => l.status === "publiee").length, [lecons]);
   const nbBrouillons = useMemo(() => lecons.filter((l) => l.status === "brouillon").length, [lecons]);

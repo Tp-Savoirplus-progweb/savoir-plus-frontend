@@ -104,47 +104,38 @@ export function FormulaireLecon({ leconInitiale }: Props) {
     () => (paysId ? systemes.filter((s) => s.countryId === paysId) : systemes),
     [systemes, paysId],
   );
-  useEffect(() => {
-    if (systemesFiltres.length && !systemesFiltres.some((s) => s.id === systemeId)) {
-      setSystemeId(systemesFiltres[0].id);
-    }
-  }, [systemesFiltres, systemeId]);
+  const systemeActifId = systemesFiltres.some((s) => s.id === systemeId)
+    ? systemeId
+    : (systemesFiltres[0]?.id ?? "");
 
   const cyclesFiltres = useMemo(
-    () => (systemeId ? cycles.filter((c) => c.educationalSystemId === systemeId) : cycles),
-    [cycles, systemeId],
+    () => (systemeActifId ? cycles.filter((c) => c.educationalSystemId === systemeActifId) : cycles),
+    [cycles, systemeActifId],
   );
-  useEffect(() => {
-    if (cyclesFiltres.length && !cyclesFiltres.some((c) => c.id === cycleId)) {
-      setCycleId(cyclesFiltres[0].id);
-    }
-  }, [cyclesFiltres, cycleId]);
+  const cycleActifId = cyclesFiltres.some((c) => c.id === cycleId)
+    ? cycleId
+    : (cyclesFiltres[0]?.id ?? "");
 
   const classesFiltrees = useMemo(
-    () => (cycleId ? classes.filter((c) => c.cycleId === cycleId) : classes),
-    [classes, cycleId],
+    () => (cycleActifId ? classes.filter((c) => c.cycleId === cycleActifId) : classes),
+    [classes, cycleActifId],
   );
-  useEffect(() => {
-    if (classesFiltrees.length && !classesFiltrees.some((c) => c.id === classeId)) {
-      setClasseId(classesFiltrees[0].id);
-    }
-  }, [classesFiltrees, classeId]);
+  const classeActiveId = classesFiltrees.some((c) => c.id === classeId)
+    ? classeId
+    : (classesFiltrees[0]?.id ?? "");
 
   const chapitresFiltres = useMemo(
     () =>
       chapitres.filter(
         (ch) =>
-          (!classeId || ch.classId === classeId) && (!matiereId || ch.subjectId === matiereId),
+          (!classeActiveId || ch.classId === classeActiveId) &&
+          (!matiereId || ch.subjectId === matiereId),
       ),
-    [chapitres, classeId, matiereId],
+    [chapitres, classeActiveId, matiereId],
   );
-  useEffect(() => {
-    if (chapitresFiltres.length && !chapitresFiltres.some((ch) => ch.id === chapitreId)) {
-      setChapitreId(chapitresFiltres[0].id);
-    } else if (chapitresFiltres.length === 0) {
-      setChapitreId("");
-    }
-  }, [chapitresFiltres, chapitreId]);
+  const chapitreActifId = chapitresFiltres.some((ch) => ch.id === chapitreId)
+    ? chapitreId
+    : (chapitresFiltres[0]?.id ?? "");
 
   const televerserVideo = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const fichier = e.target.files?.[0];
@@ -179,7 +170,7 @@ export function FormulaireLecon({ leconInitiale }: Props) {
 
   const enregistrer = async (statut: StatutLecon) => {
     setErreur(null);
-    if (!chapitreId) {
+    if (!chapitreActifId) {
       setErreur(t.admin.formulaireLecon.erreurChapitreRequis);
       return;
     }
@@ -190,7 +181,7 @@ export function FormulaireLecon({ leconInitiale }: Props) {
     setEnvoi(true);
     try {
       const payload = {
-        chapterId: Number(chapitreId),
+        chapterId: Number(chapitreActifId),
         title: titre.trim(),
         description: description.trim(),
         durationSeconds: Math.max(0, Number.parseInt(dureeSecondes, 10) || 0),
@@ -305,7 +296,7 @@ export function FormulaireLecon({ leconInitiale }: Props) {
 
               <select
                 aria-label={t.admin.taxonomie.champs.systeme}
-                value={systemeId}
+                value={systemeActifId}
                 onChange={(e) => setSystemeId(Number(e.target.value))}
                 className="h-10 rounded-lg border border-ligne bg-white px-3 text-sm"
               >
@@ -318,7 +309,7 @@ export function FormulaireLecon({ leconInitiale }: Props) {
 
               <select
                 aria-label={t.admin.taxonomie.champs.cycle}
-                value={cycleId}
+                value={cycleActifId}
                 onChange={(e) => setCycleId(Number(e.target.value))}
                 className="h-10 rounded-lg border border-ligne bg-white px-3 text-sm"
               >
@@ -331,7 +322,7 @@ export function FormulaireLecon({ leconInitiale }: Props) {
 
               <select
                 aria-label={t.admin.taxonomie.champs.classe}
-                value={classeId}
+                value={classeActiveId}
                 onChange={(e) => setClasseId(Number(e.target.value))}
                 className="h-10 rounded-lg border border-ligne bg-white px-3 text-sm"
               >
@@ -358,7 +349,7 @@ export function FormulaireLecon({ leconInitiale }: Props) {
               <select
                 required
                 aria-label={t.admin.formulaireLecon.chapitreChamp}
-                value={chapitreId}
+                value={chapitreActifId}
                 onChange={(e) => setChapitreId(e.target.value ? Number(e.target.value) : "")}
                 className="h-10 rounded-lg border border-ligne bg-white px-3 text-sm"
               >
