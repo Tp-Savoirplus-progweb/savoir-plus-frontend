@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 80" font-family="Inter,Roboto,Arial,sans-serif"><style>.line{fill:none;stroke:#14213d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
+<circle cx="48" cy="40" r="35" fill="#609bff" stroke="#14213d" stroke-width="2.5"/>
+<path class="line" d="M48 5A35 35 0 0 1 83 40H48Z" style="fill:white"/>
+<path class="line" d="M13 40h35v35"/>
+</svg>
