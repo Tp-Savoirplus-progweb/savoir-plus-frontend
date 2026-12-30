@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140" font-family="Inter,Roboto,Arial,sans-serif"><style>.diagram{font-family:Georgia,"Times New Roman",serif;fill:#14213d;font-style:italic}.line{fill:none;stroke:#14213d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
+<g class="line" style="stroke:#ff8272;stroke-width:12">
+<path d="M38 71H86M101 71H136M151 71H241"/>
+</g>
+<g text-anchor="middle">
+<text class="diagram" style="font-style:normal;font-weight:bold" font-size="28" x="140" y="68">Paul lut un livre.</text>
+<path class="line" d="M60 81v13M119 42V31M196 81v13"/>
+<g font-size="21" font-weight="660" fill="#14213d">
+<text x="60" y="117">Sujet</text><text x="119" y="24">Verbe</text><text x="196" y="117">COD</text>
+</g>
+</g>
+</svg>

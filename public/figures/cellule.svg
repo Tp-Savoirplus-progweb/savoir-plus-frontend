@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140" font-family="Inter,Roboto,Arial,sans-serif"><style>.line{fill:none;stroke:#14213d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
+<g stroke="#14213d" stroke-width="2.2">
+<path fill="#38c799" d="M52 80C42 43 89 9 131 11C167 11 216 28 218 64C221 100 185 130 142 129C101 128 62 122 52 80Z"/>
+<path fill="white" fill-opacity=".46" stroke-width="1.2" d="M58 78C49 44 94 16 131 17C170 18 210 34 212 64C214 98 180 124 142 123C103 122 68 117 58 78Z"/>
+<circle cx="126" cy="68" r="32" fill="#38c799"/>
+<circle cx="126" cy="68" r="27" fill="white" fill-opacity=".34" stroke-width="1"/>
+<circle cx="120" cy="72" r="12" fill="#2a5caa"/>
+<g fill="none" stroke-width="1.6">
+<path d="M171 40q-21 16 0 24m5-20q-17 12-1 18m5-14q-10 9-1 13M91 89q12 21 43 17M89 96q12 18 39 15"/>
+<path d="M137 49l-6 6 7 4-3 6 9 3m-38-4 6-6-2-4m16 34 7-6 5 3 3-6"/>
+</g>
+<g id="mito" transform="translate(75 75) rotate(-60)">
+<rect x="-16" y="-7" width="32" height="14" rx="7" fill="white"/>
+<path d="M-12 0h3l2-5 3 9 4-8 4 9 2-7 3 2h3" fill="none" stroke-width="1.5"/>
+</g>
+<use href="#mito" transform="translate(181 89) rotate(30) translate(-75 -75)"/>
+<use href="#mito" transform="translate(101 33) rotate(35) scale(.7) translate(-75 -75)"/>
+</g>
+<g fill="#14213d">
+<circle cx="71" cy="56" r="2"/><circle cx="87" cy="48" r="2"/><circle cx="83" cy="96" r="2"/>
+<circle cx="161" cy="79" r="2"/><circle cx="151" cy="102" r="2"/><circle cx="191" cy="67" r="3"/>
+<circle cx="140" cy="28" r="3"/><circle cx="151" cy="35" r="2"/><circle cx="198" cy="77" r="2"/>
+<path class="line" stroke-width="1.5" d="M14 28h31l22 15M257 18h-44l-23 20M263 115h-48l-17-17"/>
+<circle cx="67" cy="43" r="3"/><circle cx="190" cy="38" r="3"/><circle cx="198" cy="98" r="3"/>
+</g>
+</svg>
