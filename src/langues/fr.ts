@@ -167,6 +167,38 @@ export const fr = {
     terminee: "Terminée",
     enCours: (temps: string) => `En cours · reprendre à ${temps}`,
   },
+
+  lecon: {
+    chargement: "Chargement…",
+    jAime: "J'aime",
+    jeNAimePlus: "Je n'aime plus",
+    enregistrer: "Enregistrer",
+    enregistree: "Enregistrée",
+    commentaires: (n: number) => `Commentaires (${n})`,
+    placeholderCommentaire: "Écris un commentaire…",
+    publier: "Publier",
+    publication: "Publication…",
+    supprimer: "Supprimer",
+    eleve: "Élève",
+    connexionRequise: "Connecte-toi pour aimer, commenter ou enregistrer cette leçon.",
+    seConnecter: "Se connecter",
+    erreurAction: "L'action n'a pas pu être effectuée. Réessaie.",
+    erreurChargement: "Impossible de charger les interactions.",
+    demonstration: "Mode démonstration",
+  },
+
+  enregistrees: {
+    sousTitre: "Les leçons que tu as mises de côté",
+    compte: (n: number) =>
+      `${n} leçon${n > 1 ? "s" : ""} enregistrée${n > 1 ? "s" : ""}`,
+    enregistreeLe: (date: string) => `Enregistrée le ${date}`,
+    retirer: "Retirer",
+    vide: "Tu n'as pas encore enregistré de leçon.",
+    videTexte: "Appuie sur « Enregistrer » sur une leçon pour la retrouver ici.",
+    parcourir: "Parcourir le catalogue",
+    erreurChargement: "Impossible de charger tes leçons enregistrées.",
+    demonstration: "Mode démonstration",
+  },
 };
 
 /** Forme que doit respecter chaque langue. */

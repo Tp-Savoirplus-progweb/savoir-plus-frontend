@@ -24,6 +24,7 @@ export class ErreurApi extends Error {
 type Options = {
   /** Jeton de connexion de l'élève ou de l'admin. */
   jeton?: string;
+  entetes?: Record<string, string>;
   signal?: AbortSignal;
 } & (
   | { methode?: "GET"; corps?: never }
@@ -32,11 +33,14 @@ type Options = {
 );
 
 export async function appelApi<T>(chemin: `/${string}`, options: Options = {}): Promise<T> {
-  const { methode = "GET", corps, jeton, signal } = options;
+  const { methode = "GET", corps, jeton, entetes: entetesSupp, signal } = options;
 
   const entetes = new Headers({ Accept: "application/json" });
   if (corps !== undefined) entetes.set("Content-Type", "application/json");
   if (jeton) entetes.set("Authorization", `Bearer ${jeton}`);
+  if (entetesSupp) {
+    for (const [nom, valeur] of Object.entries(entetesSupp)) entetes.set(nom, valeur);
+  }
   const contenu = corps === undefined ? undefined : JSON.stringify(corps);
 
   let reponse: Response;

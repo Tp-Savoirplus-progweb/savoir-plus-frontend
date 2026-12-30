@@ -20,3 +20,23 @@ export function enFrancs(montant: number, langue: Langue) {
 export function nomDuPays(code: string, langue: Langue) {
   return new Intl.DisplayNames([langue], { type: "region" }).of(code) ?? code;
 }
+
+export function enDateCourte(iso: string, langue: Langue) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat(langue === "fr" ? "fr-FR" : "en-GB", {
+    day: "numeric",
+    month: "short",
+  }).format(date);
+}
+
+export function enDateHeure(iso: string, langue: Langue) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat(langue === "fr" ? "fr-FR" : "en-GB", {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+}
