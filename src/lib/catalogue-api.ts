@@ -99,39 +99,39 @@ export type LeconPayload = {
 
 export const catalogueApi = {
   // --- Pays ---
-  listerPays: () => appelApi<PaysDto[]>("/api/catalogue/pays"),
+  listerPays: () => appelApi<PaysDto[]>("/api/catalog/countries"),
   creerPays: (corps: { code: string; name: string; nameEn?: string | null }) =>
-    appelApi<PaysDto>("/api/catalogue/pays", { methode: "POST", corps }),
+    appelApi<PaysDto>("/api/catalog/countries", { methode: "POST", corps }),
   modifierPays: (id: number, corps: { code: string; name: string; nameEn?: string | null }) =>
-    appelApi<PaysDto>(`/api/catalogue/pays/${id}`, { methode: "PUT", corps }),
+    appelApi<PaysDto>(`/api/catalog/countries/${id}`, { methode: "PUT", corps }),
   supprimerPays: (id: number) =>
-    appelApi<void>(`/api/catalogue/pays/${id}`, { methode: "DELETE" }),
+    appelApi<void>(`/api/catalog/countries/${id}`, { methode: "DELETE" }),
 
   // --- Systèmes ---
   listerSystemes: (paysId?: number) =>
     appelApi<SystemeDto[]>(
-      paysId ? `/api/catalogue/systemes?paysId=${paysId}` : "/api/catalogue/systemes",
+      paysId ? `/api/catalog/systems?countryId=${paysId}` : "/api/catalog/systems",
     ),
   creerSysteme: (corps: { countryId: number; name: string; nameEn?: string | null }) =>
-    appelApi<SystemeDto>("/api/catalogue/systemes", { methode: "POST", corps }),
+    appelApi<SystemeDto>("/api/catalog/systems", { methode: "POST", corps }),
   modifierSysteme: (
     id: number,
     corps: { countryId: number; name: string; nameEn?: string | null },
-  ) => appelApi<SystemeDto>(`/api/catalogue/systemes/${id}`, { methode: "PUT", corps }),
+  ) => appelApi<SystemeDto>(`/api/catalog/systems/${id}`, { methode: "PUT", corps }),
   supprimerSysteme: (id: number) =>
-    appelApi<void>(`/api/catalogue/systemes/${id}`, { methode: "DELETE" }),
+    appelApi<void>(`/api/catalog/systems/${id}`, { methode: "DELETE" }),
 
   // --- Cycles ---
   listerCycles: (systemeId?: number) =>
     appelApi<CycleDto[]>(
-      systemeId ? `/api/catalogue/cycles?systemeId=${systemeId}` : "/api/catalogue/cycles",
+      systemeId ? `/api/catalog/cycles?systemId=${systemeId}` : "/api/catalog/cycles",
     ),
   creerCycle: (corps: {
     educationalSystemId: number;
     name: string;
     nameEn?: string | null;
     position?: number;
-  }) => appelApi<CycleDto>("/api/catalogue/cycles", { methode: "POST", corps }),
+  }) => appelApi<CycleDto>("/api/catalog/cycles", { methode: "POST", corps }),
   modifierCycle: (
     id: number,
     corps: {
@@ -140,50 +140,50 @@ export const catalogueApi = {
       nameEn?: string | null;
       position?: number;
     },
-  ) => appelApi<CycleDto>(`/api/catalogue/cycles/${id}`, { methode: "PUT", corps }),
+  ) => appelApi<CycleDto>(`/api/catalog/cycles/${id}`, { methode: "PUT", corps }),
   supprimerCycle: (id: number) =>
-    appelApi<void>(`/api/catalogue/cycles/${id}`, { methode: "DELETE" }),
+    appelApi<void>(`/api/catalog/cycles/${id}`, { methode: "DELETE" }),
 
   // --- Classes ---
   listerClasses: (cycleId?: number) =>
     appelApi<ClasseDto[]>(
-      cycleId ? `/api/catalogue/classes?cycleId=${cycleId}` : "/api/catalogue/classes",
+      cycleId ? `/api/catalog/classes?cycleId=${cycleId}` : "/api/catalog/classes",
     ),
   creerClasse: (corps: {
     cycleId: number;
     name: string;
     nameEn?: string | null;
     position?: number;
-  }) => appelApi<ClasseDto>("/api/catalogue/classes", { methode: "POST", corps }),
+  }) => appelApi<ClasseDto>("/api/catalog/classes", { methode: "POST", corps }),
   modifierClasse: (
     id: number,
     corps: { cycleId: number; name: string; nameEn?: string | null; position?: number },
-  ) => appelApi<ClasseDto>(`/api/catalogue/classes/${id}`, { methode: "PUT", corps }),
+  ) => appelApi<ClasseDto>(`/api/catalog/classes/${id}`, { methode: "PUT", corps }),
   supprimerClasse: (id: number) =>
-    appelApi<void>(`/api/catalogue/classes/${id}`, { methode: "DELETE" }),
+    appelApi<void>(`/api/catalog/classes/${id}`, { methode: "DELETE" }),
 
   // --- Matières ---
   listerMatieres: (classeId?: number) =>
     appelApi<MatiereDto[]>(
-      classeId ? `/api/catalogue/matieres?classeId=${classeId}` : "/api/catalogue/matieres",
+      classeId ? `/api/catalog/subjects?classId=${classeId}` : "/api/catalog/subjects",
     ),
   creerMatiere: (corps: { name: string; nameEn?: string | null; colorHex: string }) =>
-    appelApi<MatiereDto>("/api/catalogue/matieres", { methode: "POST", corps }),
+    appelApi<MatiereDto>("/api/catalog/subjects", { methode: "POST", corps }),
   modifierMatiere: (
     id: number,
     corps: { name: string; nameEn?: string | null; colorHex: string },
-  ) => appelApi<MatiereDto>(`/api/catalogue/matieres/${id}`, { methode: "PUT", corps }),
+  ) => appelApi<MatiereDto>(`/api/catalog/subjects/${id}`, { methode: "PUT", corps }),
   supprimerMatiere: (id: number) =>
-    appelApi<void>(`/api/catalogue/matieres/${id}`, { methode: "DELETE" }),
+    appelApi<void>(`/api/catalog/subjects/${id}`, { methode: "DELETE" }),
 
   // --- Chapitres ---
   listerChapitres: (classeId?: number, matiereId?: number) => {
     const params = new URLSearchParams();
-    if (classeId) params.set("classeId", String(classeId));
-    if (matiereId) params.set("matiereId", String(matiereId));
+    if (classeId) params.set("classId", String(classeId));
+    if (matiereId) params.set("subjectId", String(matiereId));
     const qs = params.toString();
     return appelApi<ChapitreDto[]>(
-      qs ? `/api/catalogue/chapitres?${qs}` : "/api/catalogue/chapitres",
+      qs ? `/api/catalog/chapters?${qs}` : "/api/catalog/chapters",
     );
   },
   creerChapitre: (corps: {
@@ -191,13 +191,13 @@ export const catalogueApi = {
     subjectId: number;
     title: string;
     position?: number;
-  }) => appelApi<ChapitreDto>("/api/catalogue/chapitres", { methode: "POST", corps }),
+  }) => appelApi<ChapitreDto>("/api/catalog/chapters", { methode: "POST", corps }),
   modifierChapitre: (
     id: number,
     corps: { classId: number; subjectId: number; title: string; position?: number },
-  ) => appelApi<ChapitreDto>(`/api/catalogue/chapitres/${id}`, { methode: "PUT", corps }),
+  ) => appelApi<ChapitreDto>(`/api/catalog/chapters/${id}`, { methode: "PUT", corps }),
   supprimerChapitre: (id: number) =>
-    appelApi<void>(`/api/catalogue/chapitres/${id}`, { methode: "DELETE" }),
+    appelApi<void>(`/api/catalog/chapters/${id}`, { methode: "DELETE" }),
 
   // --- Leçons ---
   listerLeconsAdmin: (filtres?: {
@@ -208,26 +208,26 @@ export const catalogueApi = {
     q?: string;
   }) => {
     const params = new URLSearchParams({ admin: "true" });
-    if (filtres?.classeId) params.set("classeId", String(filtres.classeId));
-    if (filtres?.matiereId) params.set("matiereId", String(filtres.matiereId));
-    if (filtres?.statut) params.set("statut", filtres.statut);
+    if (filtres?.classeId) params.set("classId", String(filtres.classeId));
+    if (filtres?.matiereId) params.set("subjectId", String(filtres.matiereId));
+    if (filtres?.statut) params.set("status", filtres.statut);
     if (filtres?.isPremium !== undefined) params.set("isPremium", String(filtres.isPremium));
     if (filtres?.q) params.set("q", filtres.q);
-    return appelApi<LeconAdminDto[]>(`/api/catalogue/lecons?${params.toString()}`);
+    return appelApi<LeconAdminDto[]>(`/api/catalog/lessons?${params.toString()}`);
   },
   lireLeconAdmin: (id: number) =>
-    appelApi<LeconAdminDto>(`/api/catalogue/lecons/${id}?admin=true`),
+    appelApi<LeconAdminDto>(`/api/catalog/lessons/${id}?admin=true`),
   creerLecon: (corps: LeconPayload) =>
-    appelApi<LeconAdminDto>("/api/catalogue/lecons", { methode: "POST", corps }),
+    appelApi<LeconAdminDto>("/api/catalog/lessons", { methode: "POST", corps }),
   modifierLecon: (id: number, corps: LeconPayload) =>
-    appelApi<LeconAdminDto>(`/api/catalogue/lecons/${id}`, { methode: "PUT", corps }),
+    appelApi<LeconAdminDto>(`/api/catalog/lessons/${id}`, { methode: "PUT", corps }),
   changerStatutLecon: (id: number, status: StatutLecon) =>
-    appelApi<LeconAdminDto>(`/api/catalogue/lecons/${id}/statut`, {
+    appelApi<LeconAdminDto>(`/api/catalog/lessons/${id}/status`, {
       methode: "PATCH",
       corps: { status },
     }),
   supprimerLecon: (id: number) =>
-    appelApi<void>(`/api/catalogue/lecons/${id}`, { methode: "DELETE" }),
+    appelApi<void>(`/api/catalog/lessons/${id}`, { methode: "DELETE" }),
 
   // --- Fichiers ---
   envoyerFichier: async (
@@ -240,7 +240,7 @@ export const catalogueApi = {
 
     let reponse: Response;
     try {
-      reponse = await fetch(`${adresseApi}/api/catalogue/fichiers/upload`, {
+      reponse = await fetch(`${adresseApi}/api/catalog/files/upload`, {
         method: "POST",
         body: formData,
       });
