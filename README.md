@@ -145,8 +145,8 @@ Ces comptes servent **uniquement à la démonstration**, sur son ordinateur.
 
 | Rôle | E-mail | Mot de passe |
 |---|---|---|
-| Élève | `eleve@savoirplus.test` | `Eleve2026!` |
-| Admin | `admin@savoirplus.test` | `Admin2026!` |
+| Élève | `eleve@savoirplus.test` | communiqué à l’enseignant |
+| Admin | `admin@savoirplus.test` | communiqué à l’enseignant |
 
 Le compte élève vient des données de démonstration du back-end (`db/seed`) : elles doivent être
 chargées dans la base avant de pouvoir l'utiliser.
