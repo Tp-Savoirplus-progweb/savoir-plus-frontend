@@ -22,6 +22,14 @@ export type Chapitre = {
   lecons: Lecon[];
 };
 
+export type Notification = {
+  id: number;
+  lecon: Lecon;
+  /** Nombre d'heures depuis la publication de la leçon. */
+  heuresDepuis: number;
+  lue: boolean;
+};
+
 export type CleCycle = "premier" | "second";
 
 export type Pays = {
