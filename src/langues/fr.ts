@@ -193,7 +193,6 @@ export const fr = {
     systeme: "Système éducatif",
     cycles: { premier: "Premier cycle", second: "Second cycle" },
     classe: "Classe",
-    noteClasse: "Classes disponibles : 3e (id 1) et 4e (id 2). Cycle et système sont déduits de la classe.",
     classeIndisponible: "Classe pas encore disponible en démonstration.",
     sousmettre: "Créer mon compte",
     enCours: "Inscription en cours…",
