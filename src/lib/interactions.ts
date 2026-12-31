@@ -1,4 +1,4 @@
-import { adresseApi, appelApi } from "@/lib/api";
+import { appelApi } from "@/lib/api";
 
 export type UtilisateurLocal = {
   id: number;
@@ -26,7 +26,6 @@ export type EnregistrementApi = {
 
 type Contexte = {
   jeton?: string;
-  entetes?: Record<string, string>;
 };
 
 export function utilisateurCourant(): UtilisateurLocal | null {
@@ -63,14 +62,8 @@ function jetonCourant(): string | null {
 }
 
 function contexte(): Contexte {
-  const utilisateur = utilisateurCourant();
   const jeton = jetonCourant();
-  if (!utilisateur || !jeton) return {};
-  const local = adresseApi.includes("localhost") || adresseApi.includes("127.0.0.1");
-  return {
-    jeton,
-    ...(local ? { entetes: { "X-User-Id": String(utilisateur.id) } } : {}),
-  };
+  return jeton ? { jeton } : {};
 }
 
 export function lireLikes(leconId: number, signal?: AbortSignal): Promise<ReponseLike> {
