@@ -37,3 +37,18 @@ export type Pays = {
   pays: string;
   systemes: { nom: string; cycles: { cle: CleCycle; classes: string[] }[] }[];
 };
+
+/** Un élève tel que l'admin le voit. */
+export type UtilisateurAdmin = {
+  id: number;
+  nomComplet: string;
+  email: string;
+  /** Code du pays : CM pour le Cameroun. */
+  pays: string;
+  classe: string;
+  abonne: boolean;
+  /** Faux si le compte est désactivé. */
+  actif: boolean;
+  /** Date d'inscription, au format AAAA-MM-JJ. */
+  inscritLe: string;
+};
