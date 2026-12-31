@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ChoixLangue } from "@/components/ui/ChoixLangue";
 import { lireTextes } from "@/langues/serveur";
 import { Logo } from "./Logo";
 
@@ -21,9 +20,6 @@ export async function PiedDePage() {
           </Link>
         </nav>
         <p className="md:ml-auto">© 2026 Savoir+</p>
-        <div className="self-start md:self-auto">
-          <ChoixLangue surMarine />
-        </div>
       </div>
     </footer>
   );

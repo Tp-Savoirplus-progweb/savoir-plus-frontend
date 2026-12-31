@@ -173,7 +173,7 @@ export const en: Textes = {
   },
 
   inscription: {
-    sousTitre: "Create your account in one minute: pick your class, your language, your country.",
+    sousTitre: "Create your account in one minute: pick your class and your country.",
     labelNomComplet: "Full name",
     nomCompletPlaceholder: "e.g. Amina Njoya",
     labelEmail: "E-mail",
@@ -181,13 +181,10 @@ export const en: Textes = {
     labelMotDePasse: "Password",
     motDePassePlaceholder: "At least 8 characters",
     motDePasseLePreciser: "At least 8 characters",
-    labelLangue: "Language",
-    languePlaceholder: "English",
     pays: "Country",
     systeme: "Educational system",
     cycles: { premier: "First cycle", second: "Second cycle" },
     classe: "Class",
-    noteClasse: "Available classes: 3e (id 1) and 4e (id 2). Cycle and system are derived from the class.",
     classeIndisponible: "Class not available in the demo yet.",
     sousmettre: "Create my account",
     enCours: "Signing up…",

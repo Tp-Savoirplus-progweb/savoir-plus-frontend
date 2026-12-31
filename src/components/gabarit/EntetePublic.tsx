@@ -39,9 +39,9 @@ export function EntetePublic() {
       onKeyDown={toucheClavier}
       onBlur={focusSorti}
     >
-      <div className="mx-auto flex h-16 max-w-[1264px] items-center gap-4 px-4 max-[350px]:gap-2 md:px-8 lg:h-20 lg:gap-8">
+      <div className="mx-auto flex h-16 max-w-[1264px] items-center gap-2 px-4 sm:gap-4 md:px-8 lg:h-20 lg:gap-8">
         <Logo />
-        <nav aria-label={t.menu.principal} className="hidden gap-6 lg:flex">
+        <nav aria-label={t.menu.principal} className="hidden gap-6 xl:flex">
           {liens.map((lien) => (
             <Link
               key={lien.href}
@@ -52,10 +52,12 @@ export function EntetePublic() {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto">
+        {/* Sur téléphone, le pays prend moins de place (sans drapeau) pour laisser « FR | EN ». */}
+        <div className="ml-auto flex items-center gap-1 max-sm:[&>span]:min-w-0 max-sm:[&>span>svg:first-child]:hidden max-sm:[&_select]:pl-2 max-sm:[&_select]:pr-5 max-sm:[&>span>svg:last-child]:right-1">
+          <ChoixLangue compact />
           <SelecteurPays />
         </div>
-        <div className="hidden gap-3 lg:flex">
+        <div className="hidden gap-3 xl:flex">
           <LienBouton href="/connexion" variante="contour">
             {t.menu.seConnecter}
           </LienBouton>
@@ -64,7 +66,7 @@ export function EntetePublic() {
         <button
           ref={boutonMenu}
           type="button"
-          className="-mx-2 grid size-11 place-items-center lg:hidden"
+          className="-mx-2 grid size-11 place-items-center xl:hidden"
           aria-expanded={ouvert}
           aria-controls="menu-public"
           aria-label={ouvert ? t.menu.fermer : t.menu.ouvrir}
@@ -78,7 +80,7 @@ export function EntetePublic() {
         <nav
           id="menu-public"
           aria-label={t.menu.principal}
-          className="absolute inset-x-0 top-full flex max-h-[calc(100dvh-4rem)] flex-col overflow-y-auto border-y border-ligne bg-white px-4 py-3 lg:hidden"
+          className="absolute inset-x-0 top-full flex max-h-[calc(100dvh-4rem)] flex-col overflow-y-auto border-y border-ligne bg-white px-4 py-3 xl:hidden"
         >
           {liens.map((lien) => (
             <Link key={lien.href} href={lien.href} onClick={fermer} className="py-3">
@@ -90,9 +92,6 @@ export function EntetePublic() {
               {t.menu.seConnecter}
             </LienBouton>
             <LienBouton href="/inscription">{t.menu.creerCompte}</LienBouton>
-          </div>
-          <div className="mt-3">
-            <ChoixLangue />
           </div>
         </nav>
       )}
