@@ -52,3 +52,21 @@ export type UtilisateurAdmin = {
   /** Date d'inscription, au format AAAA-MM-JJ. */
   inscritLe: string;
 };
+
+/** Chiffres affichés sur le tableau de bord de l'admin. */
+export type StatistiquesAdmin = {
+  vuesTotales: number;
+  /** Les 7 derniers jours, du plus ancien au plus récent. Date au format AAAA-MM-JJ. */
+  vuesParJour: { date: string; vues: number }[];
+  /** Total des vues des 7 jours d'avant, pour calculer l'évolution. */
+  vuesSemainePrecedente: number;
+  elevesInscrits: number;
+  nouveauxCetteSemaine: number;
+  abonnesActifs: number;
+  leconsPubliees: number;
+  leconsNonPubliees: number;
+  /** Du plus récent au plus ancien. */
+  nouveauxInscrits: UtilisateurAdmin[];
+  /** De la plus vue à la moins vue. */
+  leconsPopulaires: { lecon: Lecon; classe: string; vues: number; jaimes: number }[];
+};
