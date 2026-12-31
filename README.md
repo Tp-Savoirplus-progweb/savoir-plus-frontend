@@ -10,9 +10,17 @@ Projet réalisé dans le cadre du **TP de Programmation Web (niveau 4)** par un 
 
 ## Technologies
 
-- Next.js (React)
-- Interface bilingue français / anglais
-- Responsive (téléphone, tablette, ordinateur)
+| Technologie | Version | Pourquoi ce choix |
+|---|---|---|
+| Next.js | 16.5.3 | Chaque dossier de `src/app` devient une page : c'est simple à organiser à plusieurs. |
+| React | 19.3.1 | On découpe l'écran en composants qu'on réutilise (cartes, boutons…). |
+| TypeScript | 5 | Beaucoup d'erreurs sont signalées avant de lancer le site (par exemple un texte non traduit). |
+| Tailwind CSS | 4.3.3 | On met le style directement sur les éléments, avec les mêmes couleurs pour toute l'équipe. |
+
+Le site est aussi :
+
+- bilingue (français / anglais) ;
+- adapté au téléphone, à la tablette et à l'ordinateur.
 
 ## Organisation
 
@@ -21,6 +29,7 @@ src/
 ├── app/
 │   ├── (public)/       ← pages sans compte : présentation, connexion, inscription
 │   ├── (eleve)/        ← espace élève : accueil, catalogue, recherche, profil…
+│   ├── (admin)/        ← espace admin : tableau de bord, gestion des utilisateurs
 │   ├── globals.css     ← couleurs et police de l'équipe
 │   └── layout.tsx      ← gabarit commun à tout le site
 ├── components/
@@ -37,7 +46,8 @@ Les noms entre parenthèses n'apparaissent pas dans l'adresse : `app/(eleve)/cat
 s'ouvre sur `/catalogue`.
 
 **Faire sa page :** remplacer le contenu du `page.tsx` déjà créé (il affiche « en cours de
-construction »). L'en-tête et le menu s'ajoutent tout seuls.
+construction »). Dans les espaces public et élève, l'en-tête et le menu s'ajoutent tout seuls.
+L'espace admin n'a pas encore de gabarit (en-tête et menu).
 
 **Couleurs :** utiliser les classes de l'équipe (`bg-marine`, `text-bleu`, `bg-bleu-pale`,
 `border-ligne`…) définies dans `globals.css`, jamais un code couleur écrit à la main.
@@ -84,6 +94,34 @@ export default function Page() {
 
 `generateMetadata` et `"use client"` dans le même fichier provoquent une erreur.
 
+## Pages du site
+
+- **Reliée à l'API** : la page appelle le back-end.
+- **Données fictives** : la page s'affiche avec des exemples écrits dans le code.
+- **En construction** : la page affiche seulement un message d'attente.
+
+| Adresse | Rôle de la page | État |
+|---|---|---|
+| `/` | Présentation de Savoir+ | Données fictives (prix de l'abonnement) |
+| `/inscription` | Créer un compte élève | Reliée à l'API |
+| `/connexion` | Se connecter | Reliée à l'API |
+| `/contact` | Contact | En construction |
+| `/mentions` | Mentions légales | En construction |
+| `/accueil` | Accueil de l'élève : reprise, recommandations, nouveautés | Données fictives |
+| `/catalogue` | Choisir une classe, une matière et un chapitre | Données fictives |
+| `/chapitres/[id]` | Les leçons d'un chapitre | Données fictives |
+| `/lecons/[id]` | Regarder une leçon | En construction |
+| `/recherche` | Rechercher une leçon | En construction |
+| `/enregistrees` | Leçons enregistrées | En construction |
+| `/profil` | Voir et modifier son profil, se déconnecter | Reliée à l'API |
+| `/notifications` | Nouvelles leçons de sa classe | Données fictives |
+| `/abonnement` | S'abonner | En construction |
+| `/admin` | Tableau de bord de l'admin | Données fictives |
+| `/admin/utilisateurs` | Gérer les élèves | Données fictives |
+
+`[id]` est le numéro du chapitre ou de la leçon. Les pages admin ne sont pas encore réservées aux
+admins. Le fonctionnement complet des pages reliées à l'API, avec le back-end, reste à vérifier.
+
 ## Lancer le front-end
 
 Il faut Node.js 24 (22.18 au minimum).
@@ -103,10 +141,15 @@ Avant une Pull Request : `npm run lint` et `npm run build` doivent passer.
 
 ## Comptes de test
 
+Ces comptes servent **uniquement à la démonstration**, sur son ordinateur.
+
 | Rôle | E-mail | Mot de passe |
 |---|---|---|
-| Élève | à venir | à venir |
-| Admin | à venir | à venir |
+| Élève | `eleve@savoirplus.test` | `Eleve2026!` |
+| Admin | `admin@savoirplus.test` | `Admin2026!` |
+
+Le compte élève vient des données de démonstration du back-end (`db/seed`) : elles doivent être
+chargées dans la base avant de pouvoir l'utiliser.
 
 ## Contribuer
 
@@ -116,16 +159,16 @@ Les règles de l'équipe (branches, commits, Pull Requests) sont dans [CONTRIBUT
 
 | Rôle | Membre | Responsabilités |
 |---|---|---|
-| M1 | | |
-| M2 | | |
-| M3 | | |
-| M4 | | |
-| M5 | | |
-| M6 | | |
-| M7 | | |
-| M8 | | |
-| M9 | | |
-| M10 | | |
+| M1 | Léa | Chef de projet, README, relecture, notifications, tableau de bord admin, gestion des utilisateurs |
+| M2 | Steve | Squelette du back-end, passerelle, sécurité JWT, communication entre services |
+| M3 | Julio | Base de données, migrations, données de démonstration, recherche |
+| M4 | Coretta | Connexion, inscription, profil, envoi et lecture des vidéos |
+| M5 | Israel | Taxonomie, leçons, compteur de vues |
+| M6 | Gabriella | J'aime, commentaires, à regarder plus tard, reprise de lecture |
+| M7 | Bryan | Abonnement et paiement Mobile Money simulé |
+| M8 | Philippe | Socle du front-end, français/anglais, accueil, catalogue |
+| M9 | Kossi | Page de lecture, suivi, historique et progression |
+| M10 | Ivano | Modération des commentaires, économie de données |
 
 ## Utilisation de l'IA
 
