@@ -181,7 +181,7 @@ export const fr = {
   },
 
   inscription: {
-    sousTitre: "Crée ton compte en une minute : choisis ta classe, ta langue, ton pays.",
+    sousTitre: "Crée ton compte en une minute : choisis ta classe et ton pays.",
     labelNomComplet: "Nom complet",
     nomCompletPlaceholder: "Ex. Amina Njoya",
     labelEmail: "E-mail",
@@ -189,13 +189,10 @@ export const fr = {
     labelMotDePasse: "Mot de passe",
     motDePassePlaceholder: "8 caractères minimum",
     motDePasseLePreciser: "Au moins 8 caractères",
-    labelLangue: "Langue",
-    languePlaceholder: "Français",
     pays: "Pays",
     systeme: "Système éducatif",
     cycles: { premier: "Premier cycle", second: "Second cycle" },
     classe: "Classe",
-    noteClasse: "Classes disponibles : 3e (id 1) et 4e (id 2). Cycle et système sont déduits de la classe.",
     classeIndisponible: "Classe pas encore disponible en démonstration.",
     sousmettre: "Créer mon compte",
     enCours: "Inscription en cours…",
