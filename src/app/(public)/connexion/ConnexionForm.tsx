@@ -22,8 +22,9 @@ export function ConnexionForm() {
     setErreur(null);
     setEnCours(true);
     try {
-      await connecter(email.trim(), password);
-      router.push("/accueil");
+      const utilisateur = await connecter(email.trim(), password);
+      // L'admin va au tableau de bord, l'élève à son accueil.
+      router.push(utilisateur.role === "admin" ? "/admin" : "/accueil");
       router.refresh();
     } catch (err) {
       if (err instanceof ErreurApi && err.statut === 401) {
