@@ -281,6 +281,24 @@ export const fr = {
     suivant: "Suivant",
     page: (numero: number, total: number) => `Page ${numero} sur ${total}`,
   },
+
+  tableauDeBord: {
+    titre: "Tableau de bord",
+    vuesTotales: "Vues totales",
+    evolution: (pourcent: string) => `${pourcent} cette semaine`,
+    elevesInscrits: "Élèves inscrits",
+    nouveauxSemaine: (n: number) => `${n} nouveau${n > 1 ? "x" : ""} cette semaine`,
+    abonnesActifs: "Abonnés actifs",
+    partDesEleves: (pourcent: string) => `${pourcent} des élèves`,
+    leconsPubliees: "Leçons publiées",
+    nonPubliees: (n: number) => `${n} non publiée${n > 1 ? "s" : ""}`,
+    vues7Jours: "Vues des 7 derniers jours",
+    nouveauxInscrits: "Nouveaux inscrits",
+    voirUtilisateurs: "Voir tous les utilisateurs",
+    leconsPopulaires: "Leçons populaires",
+    vues: (nombre: string) => `${nombre} vues`,
+    jaimes: (nombre: string) => `${nombre} j’aime`,
+  },
 };
 
 /** Forme que doit respecter chaque langue. */

@@ -272,4 +272,22 @@ export const en: Textes = {
     suivant: "Next",
     page: (numero, total) => `Page ${numero} of ${total}`,
   },
+
+  tableauDeBord: {
+    titre: "Dashboard",
+    vuesTotales: "Total views",
+    evolution: (pourcent) => `${pourcent} this week`,
+    elevesInscrits: "Registered students",
+    nouveauxSemaine: (n) => `${n} new this week`,
+    abonnesActifs: "Active subscribers",
+    partDesEleves: (pourcent) => `${pourcent} of students`,
+    leconsPubliees: "Published lessons",
+    nonPubliees: (n) => `${n} unpublished`,
+    vues7Jours: "Views over the last 7 days",
+    nouveauxInscrits: "New students",
+    voirUtilisateurs: "See all users",
+    leconsPopulaires: "Popular lessons",
+    vues: (nombre) => `${nombre} views`,
+    jaimes: (nombre) => `${nombre} likes`,
+  },
 };
