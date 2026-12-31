@@ -240,6 +240,15 @@ export const en: Textes = {
       const jours = Math.floor(heures / 24);
       return `${jours} day${jours > 1 ? "s" : ""} ago`;
     },
+    sansDetail: "New lesson",
+    retiree: "This lesson is no longer available",
+    chargement: "Loading…",
+    erreur: "Your notifications are unavailable right now.",
+    reessayer: "Try again",
+    voirPlus: "Show more",
+    erreurLecture: "Your reading could not be saved. Try again.",
+    connexion: "Log in to see your notifications.",
+    seConnecter: "Log in",
   },
 
   utilisateurs: {

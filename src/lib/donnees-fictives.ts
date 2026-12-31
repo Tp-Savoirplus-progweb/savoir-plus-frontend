@@ -1,5 +1,5 @@
 import type { Textes } from "@/langues";
-import type { Chapitre, CodeMatiere, Lecon, Notification, Pays } from "./types";
+import type { Chapitre, CodeMatiere, Lecon, Pays } from "./types";
 
 /** Données provisoires, en attendant que le back-end réponde. */
 
@@ -132,14 +132,6 @@ export const accueilFictif = {
     { lecon: leconNommee("Les fractions"), joursDepuis: 2 },
   ],
 };
-
-/** Nouvelles leçons annoncées à l'élève, de la plus récente à la plus ancienne. */
-export const notificationsFictives: Notification[] = [
-  { id: 1, lecon: leconNommee("L’accord avec avoir"), heuresDepuis: 5, lue: false },
-  { id: 2, lecon: leconNommee("Circuit en série"), heuresDepuis: 20, lue: false },
-  { id: 3, lecon: leconNommee("La loi d’Ohm"), heuresDepuis: 24, lue: true },
-  { id: 4, lecon: leconNommee("Les fractions"), heuresDepuis: 48, lue: true },
-];
 
 /** Leçons déjà terminées par l'élève. */
 export const leconsTerminees = [

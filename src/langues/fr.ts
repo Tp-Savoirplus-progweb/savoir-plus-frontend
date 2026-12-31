@@ -249,6 +249,15 @@ export const fr = {
       const jours = Math.floor(heures / 24);
       return `il y a ${jours} jour${jours > 1 ? "s" : ""}`;
     },
+    sansDetail: "Nouvelle leçon",
+    retiree: "Cette leçon n’est plus disponible",
+    chargement: "Chargement…",
+    erreur: "Tes notifications ne sont pas disponibles pour le moment.",
+    reessayer: "Réessayer",
+    voirPlus: "Voir plus",
+    erreurLecture: "La lecture n’a pas pu être enregistrée. Réessaie.",
+    connexion: "Connecte-toi pour voir tes notifications.",
+    seConnecter: "Se connecter",
   },
 
   utilisateurs: {

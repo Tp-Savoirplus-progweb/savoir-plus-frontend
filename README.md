@@ -114,7 +114,7 @@ export default function Page() {
 | `/recherche` | Rechercher une leçon | En construction |
 | `/enregistrees` | Leçons enregistrées | En construction |
 | `/profil` | Voir et modifier son profil, se déconnecter | Reliée à l'API |
-| `/notifications` | Nouvelles leçons de sa classe | Données fictives |
+| `/notifications` | Nouvelles leçons de sa classe | Reliée à l'API |
 | `/abonnement` | S'abonner | En construction |
 | `/admin` | Tableau de bord de l'admin | Reliée à l'API |
 | `/admin/utilisateurs` | Gérer les élèves | Reliée à l'API |
