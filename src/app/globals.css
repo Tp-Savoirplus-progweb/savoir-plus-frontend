@@ -16,6 +16,8 @@
   --color-ligne: #dde1e8;
   --color-abonne: #f59e0b;
   --color-succes: #15803d;
+  --color-erreur: #b91c1c;
+  --color-erreur-pale: #fdecec;
 
   /*
    * Couleurs des matières : une vive pour la pastille, une claire pour le fond du dessin.

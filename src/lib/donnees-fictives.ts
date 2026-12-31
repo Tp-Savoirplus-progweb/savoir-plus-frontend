@@ -9,7 +9,6 @@ export const eleveFictif = {
   classe: "3e",
   systeme: "Francophone",
   pays: "CM",
-  notificationsNonLues: 2,
 };
 
 export const prixAbonnement = 5000;

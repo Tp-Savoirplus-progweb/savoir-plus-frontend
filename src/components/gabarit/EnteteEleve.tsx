@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ArrowLeft, Bell, Search } from "lucide-react";
 import { useTextes } from "@/langues/client";
 import { eleveFictif } from "@/lib/donnees-fictives";
+import { useNotifications } from "@/lib/notifications";
 import { Logo } from "./Logo";
 import { estActif, liensEleve, ongletActif, titresTelephone } from "./navigation";
 
@@ -17,7 +18,8 @@ export function EnteteEleve() {
   // À remplacer par le vrai compte quand la connexion sera prête.
   const eleve = eleveFictif;
   const initiales = (eleve.prenom[0] + eleve.nom[0]).toUpperCase();
-  const nonLues = eleve.notificationsNonLues;
+  // Nombre inconnu (pas connecté, ou erreur) : la cloche n'affiche rien.
+  const nonLues = useNotifications().nonLues ?? 0;
 
   return (
     <header className="sticky top-0 z-20 border-b border-ligne bg-white">
