@@ -170,6 +170,7 @@ export const en: Textes = {
     erreurs: "The server is unreachable. Check your connection and try again.",
     nouveau: "No account yet?",
     creerCompte: "Create an account",
+    compteDesactive: "Your account is disabled. Contact the administrator.",
   },
 
   inscription: {
@@ -271,25 +272,31 @@ export const en: Textes = {
     erreurServeur: "The server is unreachable. Check your connection and try again.",
     reessayer: "Try again",
     erreurStatut: "The account could not be updated. Try again.",
-    reserve: "This page is for the administrator only",
+  },
+
+  reserveAdmin: {
+    verification: "Checking…",
+    message: "This page is for the administrator only",
     seConnecter: "Log in",
   },
 
   tableauDeBord: {
     titre: "Dashboard",
     vuesTotales: "Total views",
-    evolution: (pourcent) => `${pourcent} this week`,
     elevesInscrits: "Registered students",
     nouveauxSemaine: (n) => `${n} new this week`,
     abonnesActifs: "Active subscribers",
     partDesEleves: (pourcent) => `${pourcent} of students`,
     leconsPubliees: "Published lessons",
     nonPubliees: (n) => `${n} unpublished`,
-    vues7Jours: "Views over the last 7 days",
     nouveauxInscrits: "New students",
     voirUtilisateurs: "See all users",
     leconsPopulaires: "Popular lessons",
     vues: (nombre) => `${nombre} views`,
-    jaimes: (nombre) => `${nombre} likes`,
+    chargement: "Loading…",
+    indisponible: "Unavailable",
+    reessayer: "Try again",
+    aucunEleve: "No registered student yet.",
+    aucuneLecon: "No published lesson yet.",
   },
 };
