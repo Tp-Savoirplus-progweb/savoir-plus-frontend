@@ -7,6 +7,7 @@ import { deconnecter, modifierProfil, changerMotDePasse, profil as chargerProfil
 import { ErreurApi } from "@/lib/api";
 import { CLASSE_VERS_ID, CLASSES_DEMO, nomClasseParId } from "@/lib/classes";
 import { oublierSession, sessionCourante } from "@/lib/session";
+import { changerLangue } from "@/langues/actions";
 import { useLangue, useTextes } from "@/langues/client";
 
 /** Vue du profil — données chargées depuis GET /api/auth/me, modifiées via PATCH /api/auth/profile. */
@@ -77,6 +78,12 @@ export function ProfilVue() {
     setEnregistreOk(false);
     try {
       const p = await modifierProfil({ langue, classId });
+      // Nouvelle langue enregistrée : le site change aussi de langue.
+      if (langue !== profil?.langue) {
+        const formulaire = new FormData();
+        formulaire.set("langue", langue);
+        await changerLangue(formulaire);
+      }
       setProfil(p);
       setEnregistreOk(true);
       setTimeout(() => setEnregistreOk(false), 4000);

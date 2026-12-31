@@ -24,7 +24,6 @@ export function InscriptionForm() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [langue, setLangue] = useState<"fr" | "en">("fr");
   const [nomSysteme, setNomSysteme] = useState("Francophone");
   const [cleCycle, setCleCycle] = useState<CleCycle>("premier");
   const [classe, setClasse] = useState("3e");
@@ -67,7 +66,7 @@ export function InscriptionForm() {
     if (!classId) return;
     setEnCours(true);
     try {
-      await inscrire({ fullName: fullName.trim(), email: email.trim(), password, langue, classId: classId! });
+      await inscrire({ fullName: fullName.trim(), email: email.trim(), password, langue: langueInterface, classId: classId! });
       router.push("/accueil");
     } catch (err) {
       if (err instanceof ErreurApi) {
@@ -133,27 +132,6 @@ export function InscriptionForm() {
           <span className="text-xs font-medium text-erreur">{t.inscription.motDePasseLePreciser}</span>
         )}
       </label>
-
-      <fieldset className="grid gap-2">
-        <legend className="text-sm font-semibold">{t.inscription.labelLangue}</legend>
-        <div role="radiogroup" aria-label={t.inscription.labelLangue} className="flex rounded-xl bg-fond p-1">
-          {(["fr", "en"] as const).map((code) => (
-            <button
-              key={code}
-              type="button"
-              role="radio"
-              aria-checked={langue === code}
-              lang={code}
-              onClick={() => setLangue(code)}
-              className={`h-10 flex-1 rounded-lg px-4 text-sm ${
-                langue === code ? "bg-bleu font-semibold text-white" : "font-medium text-discret hover:text-bleu"
-              }`}
-            >
-              {code === "fr" ? "Français" : "English"}
-            </button>
-          ))}
-        </div>
-      </fieldset>
 
       <fieldset className="grid gap-2">
         <legend className="text-sm font-semibold">{t.inscription.pays}</legend>
