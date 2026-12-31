@@ -185,7 +185,6 @@ export const en: Textes = {
     systeme: "Educational system",
     cycles: { premier: "First cycle", second: "Second cycle" },
     classe: "Class",
-    noteClasse: "Available classes: 3e (id 1) and 4e (id 2). Cycle and system are derived from the class.",
     classeIndisponible: "Class not available in the demo yet.",
     sousmettre: "Create my account",
     enCours: "Signing up…",

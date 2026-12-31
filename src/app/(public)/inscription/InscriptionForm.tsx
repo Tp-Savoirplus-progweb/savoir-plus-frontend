@@ -203,7 +203,6 @@ export function InscriptionForm() {
             );
           })}
         </div>
-        <p className="text-xs text-discret">{t.inscription.noteClasse}</p>
       </fieldset>
 
       {erreur && (
