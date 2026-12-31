@@ -249,6 +249,38 @@ export const fr = {
       return `il y a ${jours} jour${jours > 1 ? "s" : ""}`;
     },
   },
+
+  utilisateurs: {
+    titre: "Gestion des utilisateurs",
+    rechercher: "Rechercher",
+    nomOuEmail: "Nom ou e-mail",
+    classe: "Classe",
+    abonnement: "Abonnement",
+    statut: "Statut",
+    toutes: "Toutes",
+    tous: "Tous",
+    abonne: "Abonné",
+    gratuit: "Gratuit",
+    actif: "Actif",
+    desactive: "Désactivé",
+    eleve: "Élève",
+    paysClasse: "Pays et classe",
+    inscription: "Inscription",
+    action: "Action",
+    desactiver: "Désactiver",
+    reactiver: "Réactiver",
+    desactiverNom: (nom: string) => `Désactiver le compte : ${nom}`,
+    reactiverNom: (nom: string) => `Réactiver le compte : ${nom}`,
+    confirmerTitre: "Désactiver ce compte ?",
+    confirmerTexte: (nom: string) => `Élève : ${nom}. Son compte sera désactivé.`,
+    annuler: "Annuler",
+    nombreTrouves: (n: number) => `${n} élève${n > 1 ? "s" : ""} trouvé${n > 1 ? "s" : ""}`,
+    personne: "Aucun élève trouvé.",
+    pagination: "Pages",
+    precedent: "Précédent",
+    suivant: "Suivant",
+    page: (numero: number, total: number) => `Page ${numero} sur ${total}`,
+  },
 };
 
 /** Forme que doit respecter chaque langue. */
