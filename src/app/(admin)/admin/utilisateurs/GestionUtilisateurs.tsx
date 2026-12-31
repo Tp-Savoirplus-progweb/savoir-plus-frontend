@@ -1,11 +1,9 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
+import { estRefus, ReserveAdmin } from "@/components/admin/ReserveAdmin";
 import { useLangue, useTextes } from "@/langues/client";
-import { ErreurApi } from "@/lib/api";
 import { CLASSES_DEMO, nomClasseParId } from "@/lib/classes";
-import { sessionCourante } from "@/lib/session";
 import {
   changerStatutEleve,
   listerEleves,
@@ -26,42 +24,9 @@ function initiales(nom: string) {
     .toUpperCase();
 }
 
-/** 401 : pas connecté. 403 : pas le droit. */
-function estRefus(erreur: unknown) {
-  return erreur instanceof ErreurApi && (erreur.statut === 401 || erreur.statut === 403);
-}
-
-/** La session est dans le navigateur : rien à surveiller ici. */
-const sansAbonnement = () => () => {};
-
 export function GestionUtilisateurs() {
-  const t = useTextes();
-  // Le serveur Next.js ne voit pas la session : il répond « inconnu », puis le navigateur lit le rôle.
-  const role = useSyncExternalStore(
-    sansAbonnement,
-    () => sessionCourante()?.utilisateur.role ?? "visiteur",
-    () => "inconnu",
-  );
-  const [refuse, setRefuse] = useState(false);
-
-  if (role === "inconnu") {
-    return <p className="carte p-5 text-discret">{t.utilisateurs.chargement}</p>;
-  }
-  if (role !== "admin" || refuse) {
-    return (
-      <section className="carte max-w-md p-6">
-        <p className="font-semibold">{t.utilisateurs.reserve}</p>
-        <Link
-          href="/connexion"
-          className="mt-4 inline-flex h-11 items-center rounded-xl bg-bleu px-5 text-sm font-bold text-white"
-        >
-          {t.utilisateurs.seConnecter}
-        </Link>
-      </section>
-    );
-  }
   // La liste n'est affichée (et l'API appelée) que pour un admin.
-  return <ListeEleves surRefus={() => setRefuse(true)} />;
+  return <ReserveAdmin>{(surRefus) => <ListeEleves surRefus={surRefus} />}</ReserveAdmin>;
 }
 
 /** Ce que le serveur a répondu, et à quelle demande (« cle »). */

@@ -116,11 +116,11 @@ export default function Page() {
 | `/profil` | Voir et modifier son profil, se déconnecter | Reliée à l'API |
 | `/notifications` | Nouvelles leçons de sa classe | Données fictives |
 | `/abonnement` | S'abonner | En construction |
-| `/admin` | Tableau de bord de l'admin | Données fictives |
-| `/admin/utilisateurs` | Gérer les élèves | Données fictives |
+| `/admin` | Tableau de bord de l'admin | Reliée à l'API |
+| `/admin/utilisateurs` | Gérer les élèves | Reliée à l'API |
 
-`[id]` est le numéro du chapitre ou de la leçon. Les pages admin ne sont pas encore réservées aux
-admins. Le fonctionnement complet des pages reliées à l'API, avec le back-end, reste à vérifier.
+`[id]` est le numéro du chapitre ou de la leçon. Les pages admin affichent leur contenu seulement à un
+admin connecté. Le fonctionnement complet des pages reliées à l'API, avec le back-end, reste à vérifier.
 
 ## Lancer le front-end
 

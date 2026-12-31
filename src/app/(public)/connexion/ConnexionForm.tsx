@@ -29,6 +29,8 @@ export function ConnexionForm() {
     } catch (err) {
       if (err instanceof ErreurApi && err.statut === 401) {
         setErreur(t.connexion.erreur);
+      } else if (err instanceof ErreurApi && err.statut === 403) {
+        setErreur(t.connexion.compteDesactive);
       } else {
         setErreur(t.connexion.erreurs);
       }
