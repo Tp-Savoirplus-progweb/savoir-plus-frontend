@@ -229,4 +229,18 @@ export const en: Textes = {
     role_eleve: "Student",
     role_admin: "Administrator",
   },
+
+  notifications: {
+    nouvelles: "New",
+    anciennes: "Earlier",
+    toutMarquerLu: "Mark all as read",
+    vide: "You have no notifications yet.",
+    nouvelleLecon: (classe) => `New lesson in ${classe}`,
+    ilYa: (heures) => {
+      if (heures < 1) return "just now";
+      if (heures < 24) return `${heures} h ago`;
+      const jours = Math.floor(heures / 24);
+      return `${jours} day${jours > 1 ? "s" : ""} ago`;
+    },
+  },
 };

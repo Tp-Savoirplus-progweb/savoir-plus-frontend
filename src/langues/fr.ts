@@ -237,6 +237,21 @@ export const fr = {
     role_eleve: "Élève",
     role_admin: "Administrateur",
   },
+
+  notifications: {
+    nouvelles: "Nouvelles",
+    anciennes: "Plus anciennes",
+    toutMarquerLu: "Tout marquer comme lu",
+    vide: "Tu n’as pas encore de notification.",
+    nouvelleLecon: (classe: string) => `Nouvelle leçon en ${classe}`,
+    /** Temps écoulé : en heures pendant un jour, puis en jours. */
+    ilYa: (heures: number) => {
+      if (heures < 1) return "à l’instant";
+      if (heures < 24) return `il y a ${heures} h`;
+      const jours = Math.floor(heures / 24);
+      return `il y a ${jours} jour${jours > 1 ? "s" : ""}`;
+    },
+  },
 };
 
 /** Forme que doit respecter chaque langue. */

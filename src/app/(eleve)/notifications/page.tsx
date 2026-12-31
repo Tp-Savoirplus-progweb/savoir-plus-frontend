@@ -1,8 +1,8 @@
-import { PageEnCours } from "@/components/ui/PageEnCours";
 import { titreDePage } from "@/langues/serveur";
+import { ListeNotifications } from "./ListeNotifications";
 
 export const generateMetadata = titreDePage("notifications");
 
 export default function Page() {
-  return <PageEnCours page="notifications" />;
+  return <ListeNotifications />;
 }
